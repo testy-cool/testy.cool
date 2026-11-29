@@ -1,0 +1,3 @@
+@font-face { font-family: "Status Lines"; font-weight: 400; font-display: block; src: url("statuslines-regular.woff2") format("woff2"); }
+@font-face { font-family: "Status Lines"; font-weight: 700; font-display: block; src: url("statuslines-bold.woff2") format("woff2"); }
+@font-face { font-family: "Status Lines Symbols"; font-display: block; src: url("statuslines-symbols.woff2") format("woff2"); }

@@ -197,6 +197,18 @@ export const allTools: Tool[] = [
     badge: "Fluid Typography",
   },
   {
+    slug: "agent-terminal-statuslines",
+    title: "Terminal agent status lines",
+    description:
+      "Twelve status lines for Claude Code and Pi, each with a picture and its code. Copy a link, give it to your agent and keep the layout with your own data.",
+    screenshot: "/images/tools/agent-terminal-statuslines/card.png",
+    tags: ["Claude Code", "Pi", "Terminal", "Status line"],
+    type: "Tool",
+    category: "directories",
+    categoryLabel: "Directories",
+    badge: "Twelve looks",
+  },
+  {
     slug: "upcoming-domain-extensions",
     title: "Upcoming Domain Extensions",
     description:

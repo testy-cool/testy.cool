@@ -21,7 +21,6 @@ import { SearchOnly } from "fumadocs-ui/provider";
 import { ChevronDown, Languages } from "lucide-react";
 import type { ReactNode } from "react";
 import { ThemeToggle } from "../theme-toggle";
-import { latestUpdate } from "@/lib/changelog";
 import { Menu, MenuContent, MenuLinkItem, MenuTrigger } from "./menu";
 import { Navbar, NavbarMenuLink } from "./navbar";
 
@@ -74,7 +73,7 @@ export const Header = ({
             className="size-1.5 rounded-full bg-emerald-500 shrink-0"
             aria-hidden="true"
           />
-          <span>Updated {latestUpdate?.shortDate ?? "Sep 18"}</span>
+          <span>Updated {process.env.SITE_UPDATED}</span>
         </Link>
       </NavigationMenuList>
       <div className="flex flex-1 flex-row items-center justify-end gap-2 lg:gap-2.5">
@@ -86,7 +85,7 @@ export const Header = ({
             className="size-1.5 rounded-full bg-emerald-500 shrink-0"
             aria-hidden="true"
           />
-          <span>{latestUpdate?.shortDate ?? "Sep 18"}</span>
+          <span>{process.env.SITE_UPDATED}</span>
         </Link>
         {enableSearch ? (
           <SearchOnly>
@@ -129,7 +128,7 @@ export const Header = ({
                   Changelog
                 </span>
                 <span className="font-mono text-fd-muted-foreground/80">
-                  Updated {latestUpdate?.shortDate ?? "Sep 18"}
+                  Updated {process.env.SITE_UPDATED}
                 </span>
               </Link>
             </div>

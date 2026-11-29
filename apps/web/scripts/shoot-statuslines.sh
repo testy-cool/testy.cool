@@ -25,5 +25,5 @@ shoot() {
 for slug in $(node -p "require('./data/statuslines.json').looks.map((l) => l.slug).join(' ')"); do
   shoot "/$slug" 1200 630 "$slug/share.png" 0
 done
-shoot "" 1200 630 share.png "Grok Night,Gruvbox,Moonlit"
-shoot "" 1280 720 card.png "Grok Night,Gruvbox,Moonlit"
+shoot "" 1200 630 share.png "Panels,Rail,Moonlit"
+shoot "" 1280 720 card.png "Panels,Rail,Moonlit"

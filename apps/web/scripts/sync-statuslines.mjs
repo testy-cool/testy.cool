@@ -7,17 +7,23 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const COMMIT = process.argv[2] ?? "ef0bc4be8d5ff37b702834f7de0d33d110454ade";
+const COMMIT = process.argv[2] ?? "71d26b0c6f5a009120c4a7a9139fa868feb0f1fc";
 const REPO = "testy-cool/agent-terminal-statuslines";
-const ORDER = ["grok-night", "moss", "btop-thermal", "bright", "tokyo-night", "obsidian", "gruvbox", "nord", "minion-god", "moonlit", "timeblock", "geddan"];
+const ORDER = ["panels", "context-week", "frame", "plain", "cockpit", "ribbon", "rail", "editorial", "minion-god", "moonlit", "timeblock", "geddan"];
 const CODE = ["statusline.mjs", "pi.ts", "player.ts"];
 const web = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const target = path.join(web, "public/images/tools/agent-terminal-statuslines");
 
-const res = await fetch(`https://codeload.github.com/${REPO}/tar.gz/${COMMIT}`);
-if (!res.ok) throw new Error(`${REPO} at ${COMMIT}: ${res.status}`);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "statuslines-"));
-fs.writeFileSync(path.join(tmp, "looks.tar.gz"), Buffer.from(await res.arrayBuffer()));
+const archive = path.join(tmp, "looks.tar.gz");
+if (process.env.STATUSLINES_CLONE) {
+  // A commit that is not on GitHub yet, for a draft.
+  execFileSync("git", ["-C", process.env.STATUSLINES_CLONE, "archive", "--format=tar.gz", "--prefix=looks/", "-o", archive, COMMIT]);
+} else {
+  const res = await fetch(`https://codeload.github.com/${REPO}/tar.gz/${COMMIT}`);
+  if (!res.ok) throw new Error(`${REPO} at ${COMMIT}: ${res.status}`);
+  fs.writeFileSync(archive, Buffer.from(await res.arrayBuffer()));
+}
 execFileSync("tar", ["xzf", "looks.tar.gz", "--strip-components=1"], { cwd: tmp });
 
 const found = fs.readdirSync(path.join(tmp, "looks"));
@@ -74,7 +80,7 @@ async function geddan(dir) {
 }
 
 const FRAMES = { "minion-god": 28, moonlit: 28, timeblock: 20 };
-const WIDE = ["grok-night", "btop-thermal", "moss"];
+const WIDE = ["panels", "frame", "context-week"];
 const looks = [];
 for (const slug of ORDER) {
   const dir = path.join(tmp, "looks", slug);
@@ -90,7 +96,7 @@ for (const slug of ORDER) {
     summary: readme.split("\n").find((l) => l && !/^[#!]/.test(l)),
     agents: [has("statusline.mjs") && "Claude Code", has("pi.ts") && "Pi"].filter(Boolean),
     dancer: pi,
-    view: pi ? await geddan(dir) : claude(slug, WIDE.includes(slug) ? 124 : slug === "bright" ? 100 : 84, FRAMES[slug]),
+    view: pi ? await geddan(dir) : claude(slug, WIDE.includes(slug) ? 124 : slug === "plain" ? 100 : 84, FRAMES[slug]),
     code: code.map((file) => ({ file, text: fs.readFileSync(path.join(dir, file), "utf8") })),
   });
 }

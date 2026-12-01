@@ -17,7 +17,7 @@ import {
 import { createMetadata } from "@/lib/metadata";
 
 const description =
-  "Twelve status lines for Claude Code and Pi, each with a picture and its code. Copy a link, give it to your agent and keep the layout with your own data.";
+  "Thirteen status lines for Claude Code and Pi, each with a picture and its code. Copy a link, give it to your agent and keep the layout with your own data.";
 
 export const metadata = createMetadata({
   title: galleryTitle,

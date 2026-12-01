@@ -7,9 +7,9 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const COMMIT = process.argv[2] ?? "71d26b0c6f5a009120c4a7a9139fa868feb0f1fc";
+const COMMIT = process.argv[2] ?? "4e2e0be69f6cd26c211e31a87165af8c013f6f5b";
 const REPO = "testy-cool/agent-terminal-statuslines";
-const ORDER = ["panels", "context-week", "frame", "plain", "cockpit", "ribbon", "rail", "editorial", "minion-god", "moonlit", "timeblock", "geddan"];
+const ORDER = ["panels", "context-week", "frame", "plain", "cockpit", "ribbon", "rail", "editorial", "minion-god", "starry-panels", "moonlit", "timeblock", "geddan"];
 const CODE = ["statusline.mjs", "pi.ts", "player.ts"];
 const web = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const target = path.join(web, "public/images/tools/agent-terminal-statuslines");
@@ -79,8 +79,8 @@ async function geddan(dir) {
   return view(Array.from({ length: 20 }, (_, i) => draw(usage, 60, i, { working: true }, ["Model high 200K", "Input 12K output 3K", "~/projects/storefront"]).join("\n")), 84, 350);
 }
 
-const FRAMES = { "minion-god": 28, moonlit: 28, timeblock: 20 };
-const WIDE = ["panels", "frame", "context-week"];
+const FRAMES = { "minion-god": 28, "starry-panels": 28, moonlit: 28, timeblock: 20 };
+const WIDE = ["panels", "frame", "context-week", "starry-panels"];
 const looks = [];
 for (const slug of ORDER) {
   const dir = path.join(tmp, "looks", slug);
